@@ -35,3 +35,35 @@ RAG -> Tool-Augmented QA -> Diagnostic Agent -> OPD Agent
 4. 写评估脚本
 5. 跑 Direct baseline 和 RAG baseline
 ```
+
+## 当前数据
+
+第一版合成诊断数据：
+
+```text
+data/synthetic/cases_v0.jsonl
+```
+
+生成脚本：
+
+```text
+scripts/build_synthetic_cases.py
+```
+
+重新生成：
+
+```bash
+python3 scripts/build_synthetic_cases.py \
+  --num-cases 20 \
+  --seed 20260625 \
+  --out data/synthetic/cases_v0.jsonl \
+  --summary data/synthetic/README.md
+```
+
+数据构造原则：
+
+```text
+每个 case 都必须有 gold fault_type、affected_subsystem、evidence_ids。
+每个 case 都必须包含 distractor logs，避免任务退化成关键词匹配。
+第一版先追求可控和可评估，不追求真实日志复杂度。
+```
